@@ -1,0 +1,217 @@
+{
+ "PLA 轮": [
+  {
+   "od": 7.77,
+   "mu_f": 0.1133,
+   "clearance": 0.2,
+   "belly": 0.304,
+   "speed": 251.62,
+   "speed_no_belly": 470.98
+  },
+  {
+   "od": 8.5,
+   "mu_f": 0.1035,
+   "clearance": 0.57,
+   "belly": 0.077,
+   "speed": 459.46,
+   "speed_no_belly": 511.32
+  },
+  {
+   "od": 9.0,
+   "mu_f": 0.0978,
+   "clearance": 0.82,
+   "belly": 0.02,
+   "speed": 521.78,
+   "speed_no_belly": 534.67
+  },
+  {
+   "od": 9.5,
+   "mu_f": 0.0926,
+   "clearance": 1.07,
+   "belly": 0.004,
+   "speed": 552.79,
+   "speed_no_belly": 555.11
+  },
+  {
+   "od": 10.0,
+   "mu_f": 0.088,
+   "clearance": 1.32,
+   "belly": 0.0,
+   "speed": 572.73,
+   "speed_no_belly": 572.73
+  },
+  {
+   "od": 11.0,
+   "mu_f": 0.08,
+   "clearance": 1.82,
+   "belly": 0.0,
+   "speed": 602.7,
+   "speed_no_belly": 602.7
+  },
+  {
+   "od": 12.0,
+   "mu_f": 0.0733,
+   "clearance": 2.32,
+   "belly": 0.0,
+   "speed": 625.98,
+   "speed_no_belly": 625.98
+  },
+  {
+   "od": 13.0,
+   "mu_f": 0.0677,
+   "clearance": 2.82,
+   "belly": 0.0,
+   "speed": 644.48,
+   "speed_no_belly": 644.48
+  },
+  {
+   "od": 14.0,
+   "mu_f": 0.0629,
+   "clearance": 3.32,
+   "belly": 0.0,
+   "speed": 659.37,
+   "speed_no_belly": 659.37
+  },
+  {
+   "od": 16.0,
+   "mu_f": 0.055,
+   "clearance": 4.32,
+   "belly": 0.0,
+   "speed": 681.49,
+   "speed_no_belly": 681.49
+  }
+ ],
+ "橡胶胎": [
+  {
+   "od": 7.77,
+   "mu_f": 0.139,
+   "clearance": 0.05,
+   "belly": 0.445,
+   "speed": 549.31,
+   "speed_no_belly": 688.89
+  },
+  {
+   "od": 8.5,
+   "mu_f": 0.1271,
+   "clearance": 0.42,
+   "belly": 0.147,
+   "speed": 674.15,
+   "speed_no_belly": 699.64
+  },
+  {
+   "od": 9.0,
+   "mu_f": 0.12,
+   "clearance": 0.67,
+   "belly": 0.047,
+   "speed": 698.59,
+   "speed_no_belly": 705.54
+  },
+  {
+   "od": 9.5,
+   "mu_f": 0.1137,
+   "clearance": 0.92,
+   "belly": 0.011,
+   "speed": 709.06,
+   "speed_no_belly": 710.52
+  },
+  {
+   "od": 10.0,
+   "mu_f": 0.108,
+   "clearance": 1.17,
+   "belly": 0.002,
+   "speed": 714.53,
+   "speed_no_belly": 714.75
+  },
+  {
+   "od": 11.0,
+   "mu_f": 0.0982,
+   "clearance": 1.67,
+   "belly": 0.0,
+   "speed": 721.51,
+   "speed_no_belly": 721.51
+  },
+  {
+   "od": 12.0,
+   "mu_f": 0.09,
+   "clearance": 2.17,
+   "belly": 0.0,
+   "speed": 726.6,
+   "speed_no_belly": 726.6
+  },
+  {
+   "od": 13.0,
+   "mu_f": 0.0831,
+   "clearance": 2.67,
+   "belly": 0.0,
+   "speed": 730.5,
+   "speed_no_belly": 730.5
+  },
+  {
+   "od": 14.0,
+   "mu_f": 0.0771,
+   "clearance": 3.17,
+   "belly": 0.0,
+   "speed": 733.56,
+   "speed_no_belly": 733.56
+  },
+  {
+   "od": 16.0,
+   "mu_f": 0.0675,
+   "clearance": 4.17,
+   "belly": 0.0,
+   "speed": 737.94,
+   "speed_no_belly": 737.94
+  }
+ ],
+ "原版 wheels.stl": {
+  "od": 7.77,
+  "belly": 0.766,
+  "speed": 21.29
+ },
+ "步态2": {
+  "PLA 轮": [
+   {
+    "od": 7.77,
+    "speed": 180.53
+   },
+   {
+    "od": 9.0,
+    "speed": 385.22
+   },
+   {
+    "od": 10.0,
+    "speed": 420.29
+   },
+   {
+    "od": 12.0,
+    "speed": 456.04
+   },
+   {
+    "od": 14.0,
+    "speed": 478.08
+   }
+  ],
+  "橡胶胎": [
+   {
+    "od": 7.77,
+    "speed": 406.02
+   },
+   {
+    "od": 9.0,
+    "speed": 504.01
+   },
+   {
+    "od": 10.0,
+    "speed": 514.43
+   },
+   {
+    "od": 12.0,
+    "speed": 522.57
+   },
+   {
+    "od": 14.0,
+    "speed": 527.4
+   }
+  ]
+ }
+}

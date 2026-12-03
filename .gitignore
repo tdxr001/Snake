@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.claude/settings.local.json
+*.gcode
+*.gcode.3mf
+Thumbs.db
+desktop.ini
