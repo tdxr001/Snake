@@ -45,6 +45,7 @@
 | `3D-print/Snake_Head.stl` | 1 | 原版 |
 | `3D-print/head_fixation.stl` | 1 | 原版 |
 | `3D-print/star_horn/star_horn_25T_{1,2,3}.stl` | 12 | **先每档各打 1 个试装**，选好档再打 12 个 |
+| 或 `3D-print/disc_adapter/圆盘转接块_M3x12.stl` | 12 | 改用金属圆盘舵盘时代替上一行（见 3.3.1，**叉子要按实测再加高**） |
 | 轮子（见 3.4） | 26 | 原文写 28 个 = 14 根轴 ×2；**尾节 STL 原仓库里没有**，所以实际是 13 根轴、26 个轮 |
 | `3D-print/wheel_axis.stl`（Ø2.6×37） | 13 | 轮轴，也可以换同直径的钢棒 |
 
@@ -83,7 +84,42 @@
 - **花键**：25T，平均半径有三档：1 = 3.017、2 = 3.067、3 = 3.117；齿高半幅 0.147；孔深 4.1。
 - 其它：总高 7.5，M3 过孔 Ø3.3，顶部沉头 Ø6.4×1.4。
 - 能不能打清楚：25T 齿距只有 0.77 mm、齿高 0.294。用 0.4 喷嘴估算能保留约 89% 齿高，0.2 喷嘴约 100%（见 `star_horn/花键齿形_打印还原度.png`）。
-- 备选（没做）：用金属圆盘舵盘 + 4×M3 螺丝固定的星形转接件。叉子要再加高，需要先量圆盘尺寸。
+#### 3.3.1 金属圆盘方案（`tools/make_disc_adapter.py`）——转接块已出，叉子高度待实测
+
+传力路线：金属花键 → 金属圆盘 → 2 颗 M3 → 打印的星形转接块 → 叉子。打印件不再直接咬花键。
+
+**买的圆盘**（店家图纸）：
+- 铝合金，盘径 Ø20，盘片厚 2，总高 4.5（朝舵机那面是 Ø9、高 2.5 的花键轮毂）
+- 25T 花键；中心有 M3 螺丝孔
+- 4 个 M3 螺纹孔，对孔中心距 14（在 Ø14 圆上，每 90° 一个）
+
+**装配关系**：
+- 圆盘 Ø20 比星形孔最窄处（Ø16.5）大，进不了星形孔，只能装在叉子上臂**下面**。
+- 转接块整块就是星形孔的形状（单边间隙 0.20），叉子装好以后**从上面穿过星形孔**放下去，底面贴圆盘平面。
+- 转接块高 10：下段 4 在上臂下面填空隙，上段 6 插在 8 深的星形孔里。顶面比上臂顶面低 2，螺丝头高出约 1 mm。
+- 只用圆盘**对角的 2 个孔**，螺丝 **M3×12**（10 + 盘片 2，螺尾刚好和盘片底面平齐）。
+  - 星形的角很窄、角之间的谷很宽。圆盘 4 个孔每 90° 一个，无论怎么转都有 2 个落在谷里，孔边离外壁最多只有 0.24 mm。
+  - 所以 2 个孔放在两个正对的星形角上，孔边到外壁约 1.8 mm。
+  - 2 颗 M3 传 25 kg·cm：每颗受剪约 180 N，PLA 孔壁挤压约 6 MPa，都远低于极限。
+- 中心 Ø6.5 通孔：放圆盘中心螺丝的头，螺丝刀也从这里伸进去拧。
+- 已核对：转接块每个截面都在星形孔里；放进三个 +5mm 零件里都不干涉。
+- 圆盘 4 孔对称 × 25 齿，装的时候能按 3.6° 一档转到和转接块对上，舵机中位误差最多 ±1.8°，用代码微调。
+
+**为什么叉子要再加高**：
+- 装叉子时，下臂的轴承要从下面套上凸台，叉子得先低 3.5 mm 推进去再抬起来。圆盘已经装在舵机上了，所以上臂底面到圆盘顶面至少要 3.5 mm + 余量。
+- 转接块按这个空隙 = **4 mm** 设计。
+
+**装配顺序**：
+1. 圆盘压到舵机花键上（先不拧中心螺丝）。
+2. 舵机装进座子，套上叉子。
+3. 转接块从上面穿过星形孔，放到圆盘上。
+4. 从转接块中心孔拧紧圆盘中心螺丝。
+5. 拧 2 颗 M3×12。
+
+**还差一个实测数 h**：圆盘压到舵机上后，从舵机**安装耳下表面**（贴着打印座子的那一面，模型里是 Z 32.5）量到**圆盘顶面**的高度。
+- 若 h > 13.5：叉子要在 +5mm 的基础上再加高 **h − 13.5** mm，转接块用现在这个，不用改。
+- 若 h ≤ 13.5：叉子不用改，空隙 = 17.5 − h，按这个空隙重新生成转接块（`make_disc_adapter.py … 空隙 6`），螺丝变长。
+- 这个方案和打印星形舵盘（3.3）二选一：叉子再加高以后，打印星形舵盘就够不着星形孔了。
 
 ### 3.4 轮子（`tools/make_wheel.py`、`tools/make_oring_wheel.py`）
 
@@ -158,7 +194,8 @@
 - [ ] 打 `3种轮子测试.stl` 和 O 型圈轮，在地上实测。
 - [ ] 用改好的整件验证轴承配合（目前只在测试件上试过）。
 - [ ] 尾节 STL 原仓库缺失，需要自己画或找原作者要。
-- [ ] （可选）草地外置大轮；金属圆盘舵盘转接件（要先量圆盘尺寸）。
+- [ ] **金属圆盘方案：实测 h**（安装耳下表面 → 圆盘顶面），再生成加高后的叉子；先打 1 个转接块试装圆盘孔位和星形孔。
+- [ ] （可选）草地外置大轮。
 
 ---
 
@@ -179,6 +216,8 @@ python tools/stretch_fork.py 3D-print/main_piece.stl 3D-print/modified_+5mm/main
 python tools/fix_bearing_fit.py 3D-print/modified_+5mm/main_piece_+5mm.stl 3D-print/modified_+5mm_bearing/main_piece_+5mm_bearing.stl 12.1 8.0
 # 星形舵盘（三档花键，星形单边间隙 0.20）
 python tools/make_star_horn.py 3D-print/main_piece.stl 3D-print/star_horn 0.20
+# 金属圆盘转接块（空隙 4，插入 6，星形单边间隙 0.20）
+python tools/make_disc_adapter.py 3D-print/main_piece.stl 3D-print/disc_adapter/圆盘转接块_M3x12.stl 4 6 0.20
 # 轮子
 python tools/make_wheel.py 3D-print/wheels_fixed/wheel_D9_bore3.0.stl 9 3.0
 python tools/make_oring_wheel.py 3D-print/wheels_fixed/wheel_oring_6x2_OD10.4.stl 6 2.0 6.6
@@ -189,6 +228,7 @@ python tools/make_bearing_fit_test.py 3D-print/bearing_fit_test
 python tools/sim_wheel_size.py data/sim_wheel_size.json
 python tools/plot_sim.py data/sim_wheel_size.json 3D-print/wheels_fixed/轮子大小仿真.png
 python tools/plot_oring.py 3D-print/wheels_fixed/O型圈轮子说明.png
+python tools/plot_disc_adapter.py 3D-print/main_piece.stl 3D-print/disc_adapter/预览图_圆盘转接块.png
 ```
 
 | 脚本 | 作用 |
@@ -197,8 +237,9 @@ python tools/plot_oring.py 3D-print/wheels_fixed/O型圈轮子说明.png
 | `fix_bearing_fit.py` | 自动找到轴承孔和凸台，换成指定直径的正圆 |
 | `make_bearing_fit_test.py` | 轴承孔 / 凸台五档配合测试件 |
 | `make_star_horn.py` | 25T 星形舵盘（三档花键） |
+| `make_disc_adapter.py` | 金属圆盘舵盘的星形转接块 |
 | `make_wheel.py` | 原版外形的小轮，可改外径和轴孔 |
 | `make_oring_wheel.py` | 配 O 型圈的加深凹槽轮 |
 | `make_wheel_test_plate.py` | 三种轮子各 2 个拼成一盘 |
 | `sim_wheel_size.py` | 轮径和摩擦对爬行速度的影响（仿真） |
-| `plot_sim.py` / `plot_oring.py` | 画上面两张图 |
+| `plot_sim.py` / `plot_oring.py` / `plot_disc_adapter.py` | 画上面几张图 |
