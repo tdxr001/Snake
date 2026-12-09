@@ -32,6 +32,8 @@
 - 象脚补偿 0.15
 - 摆放方向：`main_piece_first.3mf` 是正放；`main_piece_横板.3mf` 是侧放（轴承孔轴线变成水平）
 - **轴承孔的松紧和摆放方向有关**：零件要和配合测试件用同一种方向打
+- **主体零件侧放打**：STL 直接导入是竖着的，上臂下面 50 mm 全要支撑。按 30° 支撑角估算，main_piece 竖放约 90 cm³ 支撑、315 层，侧放约 21 cm³、185 层；同样设置下实测约 6 小时 vs 2 小时。
+  用 `侧放/` 里的文件，或在旧项目里右键零件 → 替换为 STL。
 
 ---
 
@@ -39,9 +41,10 @@
 
 | 文件 | 数量 | 说明 |
 |---|---|---|
-| `3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl` | 8 | 身体节：上臂 +5 mm + 轴承孔 Ø12.1/凸台 Ø8.0 + 星形孔中间扩成 Ø21（配金属圆盘，见 3.3.1） |
+| `3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl` | 8 | 身体节：上臂 +5 mm + 轴承孔 Ø12.1/凸台 Ø8.0 + 星形孔中间扩成 Ø21（配金属圆盘，见 3.3.1）+ 走线孔加高到 7.3（见 3.3.2） |
 | `3D-print/modified_+5mm_bearing_disc/piece_battery_+5mm_bearing_disc.stl` | 3 | 电池节：同上 |
 | `3D-print/modified_+5mm_bearing_disc/head_piece_+5mm_bearing_disc.stl` | 1 | 头节：同上（头节没有凸台） |
+| （同上三个的侧放版）`modified_+5mm_bearing_disc/侧放/*_侧放.stl` | – | 已经转成侧放，直接导入就是躺着的（见第 1 节打印方向） |
 | `3D-print/Snake_Head.stl` | 1 | 原版 |
 | `3D-print/head_fixation.stl` | 1 | 原版 |
 | `3D-print/disc_adapter/圆盘星形舵盘_高{4,6,8}_M3x{6,8,10}.stl` | 12 | 配 Ø20 金属圆盘 ×12；按实测深度 d 选一档（见 3.3.1），**先打 1 个试装** |
@@ -131,6 +134,16 @@
 2. 圆盘（轮毂朝下）从上面穿过星形孔，压到舵机花键上，拧中心螺丝。
 3. 星形舵盘从上面放进星形孔，贴在圆盘上。
 4. 拧 4 颗 M3。
+
+#### 3.3.2 走线孔加高到 7.3（`tools/enlarge_cable_window.py`）
+
+- 每节中间下面（叉子竖墙底下、两个轮罩正上方）有两个沿蛇身方向的方孔，舵机线从这里穿过去。
+- 这是整条走线通道最窄的地方：原来左孔 7.9 宽 × 7.03 高，右孔 8.0 宽 × 6.88 高；通道其它地方都有 13 mm 以上。
+- 孔底是轮罩，只有 0.9 mm 厚，不能往下挖；孔顶是叉子竖墙，从 Z 18 一直实心到 Z 50。所以只把孔顶往上抬：
+  - 左孔 z 10.91~18.21，右孔 z 11.07~18.37，**两个孔都是 7.3 高**，宽度、位置、孔底都不变。
+  - main_piece / piece_battery 的孔在 y 48~60，head_piece 在 y 42~52。
+- 已核对：除了两个孔顶往上那一薄层，其它截面完全一样。
+- 只改了 `modified_+5mm_bearing_disc/` 这一版（现在要打的版本）。
 
 ### 3.4 轮子（`tools/make_wheel.py`、`tools/make_oring_wheel.py`）
 
@@ -228,6 +241,10 @@ python tools/fix_bearing_fit.py 3D-print/modified_+5mm/main_piece_+5mm.stl 3D-pr
 python tools/make_star_horn.py 3D-print/main_piece.stl 3D-print/star_horn 0.20
 # 3) 星形孔中间扩成 Ø21，配金属圆盘（三个零件都一样）
 python tools/widen_star_pocket.py 3D-print/modified_+5mm_bearing/main_piece_+5mm_bearing.stl 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 21
+# 4) 走线孔加高到 7.3（原地改）
+python tools/enlarge_cable_window.py 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 7.3
+# 5) 转成侧放
+python tools/lay_on_side.py 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 3D-print/modified_+5mm_bearing_disc/侧放/main_piece_+5mm_bearing_disc_侧放.stl
 # 配金属圆盘的星形舵盘（默认出 高 4/6/8 三档，星形单边间隙 0.20）
 python tools/make_disc_adapter.py 3D-print/main_piece.stl 3D-print/disc_adapter
 # 轮子
@@ -250,6 +267,8 @@ python tools/plot_disc_adapter.py 3D-print/modified_+5mm_bearing_disc/main_piece
 | `make_bearing_fit_test.py` | 轴承孔 / 凸台五档配合测试件 |
 | `make_star_horn.py` | 25T 星形舵盘（三档花键） |
 | `widen_star_pocket.py` | 星形孔中间扩圆，让金属圆盘穿过去 |
+| `enlarge_cable_window.py` | 走线孔加高（只抬孔顶） |
+| `lay_on_side.py` | 转成侧放，直接导入就是躺着的 |
 | `make_disc_adapter.py` | 配金属圆盘的星形舵盘（三档高度） |
 | `make_wheel.py` | 原版外形的小轮，可改外径和轴孔 |
 | `make_oring_wheel.py` | 配 O 型圈的加深凹槽轮 |
