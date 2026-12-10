@@ -15,7 +15,7 @@
 |---|---|---|---|
 | 舵机 | DS6225MG ×12 | **TBSK20**，270°，25T 金属花键 | 机身更高 → 叉子上臂抬高 5 mm（见 3.1） |
 | 打印机 / 材料 | – | **Bambu X1C / PLA**，0.4 喷嘴 | |
-| 关节轴承 | MR128 | **MR128（8×12×3.5）×12** | 孔和凸台尺寸按实测改了（见 3.2） |
+| 关节轴承 | MR128 | **MR128（8×12×3.5）×12** | 孔和凸台按实测和仿真改了（见 3.2、3.2.1） |
 
 **DS6225MG 参数**（Racerstar）：
 - 最大 300°；800–2200 µs 对应 180°，500–2500 µs 对应 320°
@@ -32,6 +32,7 @@
 - 象脚补偿 0.15
 - 摆放方向：`main_piece_first.3mf` 是正放；`main_piece_横板.3mf` 是侧放（轴承孔轴线变成水平）
 - **轴承孔的松紧和摆放方向有关**：零件要和配合测试件用同一种方向打
+- 我的打法：**侧放 + 树状支撑（自动）**，墙 4 层，填充 30%。侧放时轴承孔和凸台要用 3.2.1 的泪滴孔 / D 形凸台，**侧放文件不要翻面**。
 - **主体零件侧放打**：STL 直接导入是竖着的，上臂下面 50 mm 全要支撑。按 30° 支撑角估算，main_piece 竖放约 90 cm³ 支撑、315 层，侧放约 21 cm³、185 层；同样设置下切片估计约 6 小时 vs 2 小时。
   用 `侧放/` 里的文件，或在旧项目里右键零件 → 替换为 STL。
 
@@ -41,10 +42,11 @@
 
 | 文件 | 数量 | 说明 |
 |---|---|---|
-| `3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl` | 8 | 身体节：上臂 +5 mm + 轴承孔 Ø12.1/凸台 Ø8.0 + 星形孔中间扩成 Ø21（配金属圆盘，见 3.3.1）+ 走线孔加高到 7.3（见 3.3.2） |
+| `3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl` | 8 | 身体节：上臂 +5 mm + 侧放专用泪滴轴承孔 Ø12.15 / D 形凸台 Ø7.90（见 3.2.1）+ 星形孔中间扩成 Ø21（配金属圆盘，见 3.3.1）+ 走线孔加高到 7.3（见 3.3.2） |
 | `3D-print/modified_+5mm_bearing_disc/piece_battery_+5mm_bearing_disc.stl` | 3 | 电池节：同上 |
 | `3D-print/modified_+5mm_bearing_disc/head_piece_+5mm_bearing_disc.stl` | 1 | 头节：同上（头节没有凸台） |
 | （同上三个的侧放版）`modified_+5mm_bearing_disc/侧放/*_侧放.stl` | – | 已经转成侧放，直接导入就是躺着的（见第 1 节打印方向） |
+| `3D-print/bearing_fit_test/侧放专用_泪滴孔_D形凸台_测试.stl` | 1 | （建议）先立着打这块，2 个点那档就是零件上的尺寸，装得上再打整件（见 3.2.1） |
 | `3D-print/Snake_Head.stl` | 1 | 原版 |
 | `3D-print/head_fixation.stl` | 1 | 原版 |
 | `3D-print/disc_adapter/圆盘星形舵盘_高{4,6,8}_M3x{6,8,10}.stl` | 12 | 配 Ø20 金属圆盘 ×12；按实测深度 d 选一档（见 3.3.1），**先打 1 个试装** |
@@ -78,6 +80,42 @@
 - 轴承孔下面的 Ø9 通孔不变。孔深 3.44、轴承厚 3.5，所以轴承会凸出 0.06 mm（和原版一样）。
 - 已核对：改动只在孔和凸台那一小块（Z −3.5…0）；外形尺寸不变；网格封闭。
 - 测试件：`3D-print/bearing_fit_test/轴承配合测试_{平放,侧放}.stl`（`tools/make_bearing_fit_test.py`）。孔有 Ø12.0–12.4 五档，凸台有 Ø8.0–7.6 五档，用小圆点数标档位（1 点 = 原版尺寸）。
+- 上面这一版（`modified_+5mm_bearing/`）还是圆孔 / 圆凸台。现在要打的 `modified_+5mm_bearing_disc/` 已经换成 3.2.1 的侧放专用形状。
+
+#### 3.2.1 侧放专用：泪滴轴承孔 Ø12.15 + D 形凸台 Ø7.90（`tools/side_print_bearing.py`，尺寸来自 `tools/sim_bearing_fit.py`）
+
+**问题**：侧放测试件上 2 点孔（Ø12.1）、1 点凸台（Ø8.0）装得上，同样尺寸的整件却都差一点点。
+- 侧放时孔和凸台的轴线是水平的。圆孔顶上、圆凸台底下那一段坡度小于 30°，会长树状支撑。
+- 残留正好在轴承贴着的那圈面上，清不干净。
+- 整件的支撑比测试件密，残留更多，所以测试件行、整件不行。
+
+**仿真**（`tools/sim_bearing_fit.py`，图：`3D-print/bearing_fit_test/仿真_侧放轴承配合.png`）：
+- 在孔 / 凸台的竖直截面上逐层“打印”：0.2 层高、层中间切片的台阶，挤出线两头是圆的。
+- 再加上外墙鼓出、悬垂下垂、支撑残留（坡度 < 30° 的地方）和冷却收缩。
+- 判断装不装得上，看轴承放到最合适的位置时要挤掉多少塑料。层台阶的小尖角一压就平，不算。
+- 这些量都不知道准确值，先各给一个范围随机取 40 万组，只留下和 5 个实测结果都对得上的 2171 组：
+  - 测试件：12.0 不行、12.1 行，凸台 8.0 行；
+  - 整件：12.1 差一点，凸台 8.0 差一点。
+- 结果：整件上的支撑残留中位约 0.19 mm，测试件约 0.06 mm，正好解释“测试件行、整件不行”。
+- 换了几组参数范围再跑（能压进的量 0–2 mm²、残留 0–0.4 mm），选出来的尺寸不变。
+
+**改法**（侧放时打印的“上”= 零件的 −x 方向）：
+
+| | 形状 | 名义直径 | 仿真：轻松压进 / 偏松 >0.05 |
+|---|---|---|---|
+| 轴承孔 | 泪滴：圆 + 朝上 45° 尖顶。圆的部分包住轴承 270°，孔顶全是 45° 斜面，**孔里不用支撑**。下面的 Ø9 通孔也是泪滴 | **Ø12.15**（深 3.44 不变） | 100% / 0%（Ø12.10：97% / 0%；Ø12.20：100% / 5%） |
+| 凸台 | D 形：朝下那侧在 ±45° 处削平（削掉 1.16 mm），剩下的圆弧坡度都 ≥ 45°，**支撑只顶在平面上** | **Ø7.90**（高 3.5 不变） | 100% / 0%（Ø7.95 也行，压起来紧一点；Ø7.80 以下开始偏松） |
+
+- 轴承被超过半圈的圆弧定住，不会晃。
+- 平面两条边上如果有一点支撑残留，用刀刮一下。这里够得着，不像原来残留在圆弧上。
+- 已核对：
+  - 侧放时孔附近要支撑的面从约 30 mm² 变成 0；凸台附近只剩平面（19.6 mm²，轴承碰不到）。
+  - 其它地方截面完全一样，外形尺寸不变，网格封闭。泪滴尖顶外面还有 9.4 mm 厚的实体。
+- **只对侧放（`侧放/` 里的文件，x 最大的面贴热床）有效，不要翻面。** 竖着打也装得上，只是用不上这些好处。
+- 仿真只是把你的实测“插值”到新形状上，不是实测。所以先立着打 `侧放专用_泪滴孔_D形凸台_测试.stl`（52×36×8.5 mm，很小）：
+  - 孔：Ø12.10 / 12.15 / 12.20；凸台：Ø7.85 / 7.90 / 7.95。
+  - 下边缘的点数标孔，上边缘的点数标凸台。**2 个点 = 零件上的尺寸。**
+  - 支撑设置和打零件一样。如果 2 点不合适，告诉我哪档合适，一条命令重新生成。
 
 ### 3.3 星形舵盘（`tools/make_star_horn.py`）
 
@@ -223,7 +261,7 @@
 
 - [ ] **实测 TBSK20 脉宽范围**：给 500 / 1500 / 2500 µs，量转角，再决定代码里的脉宽映射。
 - [ ] 打 `3种轮子测试.stl` 和 O 型圈轮，在地上实测。
-- [ ] 用改好的整件验证轴承配合（目前只在测试件上试过）。
+- [ ] 打 `侧放专用_泪滴孔_D形凸台_测试.stl` 验证 Ø12.15 / Ø7.90（2 个点那档），再打整件验证轴承配合。
 - [ ] 尾节 STL 原仓库缺失，需要自己画或找原作者要。
 - [ ] **金属圆盘方案**：先打 1 个新叉子 + 1 个星形舵盘，试圆盘能不能穿过星形孔、孔位对不对；量深度 d 选舵盘档位。
 - [ ] （可选）草地外置大轮。
@@ -251,7 +289,9 @@ python tools/make_star_horn.py 3D-print/main_piece.stl 3D-print/star_horn 0.20
 python tools/widen_star_pocket.py 3D-print/modified_+5mm_bearing/main_piece_+5mm_bearing.stl 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 21
 # 4) 走线孔加高到 7.3（原地改）
 python tools/enlarge_cable_window.py 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 7.3
-# 5) 转成侧放
+# 5) 侧放专用：泪滴轴承孔 Ø12.15 + D 形凸台 Ø7.90（原地改；只认正圆，重复跑不会改第二次）
+python tools/side_print_bearing.py 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 12.15 7.90
+# 6) 转成侧放
 python tools/lay_on_side.py 3D-print/modified_+5mm_bearing_disc/main_piece_+5mm_bearing_disc.stl 3D-print/modified_+5mm_bearing_disc/侧放/main_piece_+5mm_bearing_disc_侧放.stl
 # 配金属圆盘的星形舵盘（默认出 高 4/6/8 三档，星形单边间隙 0.20）
 python tools/make_disc_adapter.py 3D-print/main_piece.stl 3D-print/disc_adapter
@@ -261,6 +301,9 @@ python tools/make_oring_wheel.py 3D-print/wheels_fixed/wheel_oring_6x2_OD10.4.st
 python tools/make_wheel_test_plate.py
 # 轴承配合测试件
 python tools/make_bearing_fit_test.py 3D-print/bearing_fit_test
+python tools/side_print_bearing.py --coupon 3D-print/bearing_fit_test/侧放专用_泪滴孔_D形凸台_测试.stl
+# 侧放轴承配合仿真 + 图（第一次要算几分钟）
+python tools/sim_bearing_fit.py 3D-print/bearing_fit_test/仿真_侧放轴承配合.png
 # 仿真和图
 python tools/sim_wheel_size.py data/sim_wheel_size.json
 python tools/plot_sim.py data/sim_wheel_size.json 3D-print/wheels_fixed/轮子大小仿真.png
@@ -273,6 +316,8 @@ python tools/plot_disc_adapter.py 3D-print/modified_+5mm_bearing_disc/main_piece
 | `stretch_fork.py` | 叉子上臂整体抬高 |
 | `fix_bearing_fit.py` | 自动找到轴承孔和凸台，换成指定直径的正圆 |
 | `make_bearing_fit_test.py` | 轴承孔 / 凸台五档配合测试件 |
+| `side_print_bearing.py` | 侧放专用：泪滴轴承孔 + D 形凸台；也能出三档测试件 |
+| `sim_bearing_fit.py` / `plot_sim_bearing_fit.py` | 侧放打印轴承配合仿真（按实测标定），选孔和凸台尺寸 |
 | `make_star_horn.py` | 25T 星形舵盘（三档花键） |
 | `widen_star_pocket.py` | 星形孔中间扩圆，让金属圆盘穿过去 |
 | `enlarge_cable_window.py` | 走线孔加高（抬孔顶 + 孔口外低的地方，再把棱上多余的点合并） |
