@@ -57,7 +57,7 @@ def plot(res, path):
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.945),
                labelcolor=INK)
     fig.suptitle("侧放打印仿真：名义直径和“轻松压进 / 偏松”的概率", fontsize=11.5, color=INK, y=0.995)
-    fig.text(0.5, 0.012, f"仿真结果，不是实测：参数按你的测试件和零件实测标定（{res['n_prior']} 组里对得上的 {res['n_post']} 组）\n"
+    fig.text(0.5, 0.012, f"仿真结果，不是实测：参数按测试件和零件的实测结果标定（{res['n_prior']} 组里对得上的 {res['n_post']} 组）\n"
              "轻松压进 = 要挤掉的塑料 ≤ 测试件能压进极限的一半；偏松 = 轴承能晃 0.05 mm 以上",
              ha="center", va="bottom", fontsize=7.5, color=INK2, linespacing=1.5)
     fig.tight_layout(rect=(0, 0.08, 1, 0.9))
