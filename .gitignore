@@ -7,3 +7,4 @@ venv/
 *.gcode.3mf
 Thumbs.db
 desktop.ini
+firmware/snake_pwm/secrets.h

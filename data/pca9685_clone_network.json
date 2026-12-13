@@ -1,0 +1,894 @@
+{
+ "说明": "PCA9685 16 路舵机板（Adafruit 815 克隆，IRLML6401 那一版布局，Q1 没焊、用铜线连通）的 V+ / GND 铜皮电阻网络。从 Adafruit 开源的 Eagle 板文件（adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB，'Adafruit PCA9685.brd'）按实际铜皮做二维有限差分（网格 0.1 / 0.05 mm 外推），再约化到各端口节点。铜厚 35 µm（1 oz），ρ = 1.72e-8 Ω·m，20 °C。底层 GND 铺铜被贯穿全板的 SDA/SCL/OE/VCC 线切成两块：端子/侧排针一块，16 个通道一块，只靠两侧板边的细铜条相连（这里按铺铜到板边 10 mil 算，细条宽 0.508 mm）。接插件接触电阻不在里面。",
+ "节点": "CHn_VP / CHn_GND：第 n 路排针的 V+ / GND；TERM_VP_IN / TERM_GND：绿色端子；FET_IN / FET_OUT：Q1 焊盘；C2P_TOP / C2P_BOT / C2N：大电容焊盘；VIA_VP：端子来的 V+ 线经 3 个过孔接到 V+ 排的地方（第 3、4 路之间）；SIDE_A_*：第 0 路那一端的 6 针侧排针（用户板子焊了排针的那一端）；SIDE_B_*：第 15 路那一端（没焊）。",
+ "正品_Adafruit_替换": {
+  "TERM_VP_IN-FET_IN_ohm": 0.002463,
+  "FET_IN-FET_OUT_ohm": 0.05,
+  "FET_OUT-C2P_TOP_ohm": 0.000641,
+  "说明": "正品板 Q1 = IRLML6401，Rds(on) 最大 50 mΩ（VGS = −4.5 V）"
+ },
+ "segments": [
+  {
+   "a": "FET_IN",
+   "b": "TERM_VP_IN",
+   "r_ohm": 0.002612,
+   "min_width_m": 0.001778,
+   "note": "top 1.778 mm trace terminal + pad to Q1 drain site"
+  },
+  {
+   "a": "SIDE_A_VP",
+   "b": "CH0_VP",
+   "r_ohm": 0.002051,
+   "min_width_m": 0.001016,
+   "note": "top 1.016 mm trace end channel -> side header V+ (pin 1)"
+  },
+  {
+   "a": "CH15_VP",
+   "b": "SIDE_B_VP",
+   "r_ohm": 0.00204,
+   "min_width_m": 0.001016,
+   "note": "top 1.016 mm trace end channel -> side header V+ (pin 1)"
+  },
+  {
+   "a": "CH7_VP",
+   "b": "CH8_VP",
+   "r_ohm": 0.001678,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH11_VP",
+   "b": "CH12_VP",
+   "r_ohm": 0.0009708,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "C2P_TOP",
+   "b": "FET_OUT",
+   "r_ohm": 0.0008978,
+   "min_width_m": 0.001778,
+   "note": "top 1.778 mm trace Q1 source site to C2+"
+  },
+  {
+   "a": "FET_OUT",
+   "b": "FET_IN",
+   "r_ohm": 0.0005537,
+   "min_width_m": 0.001778,
+   "note": "CLONE: no FET fitted, plain 1.778 mm copper across Q1 site (route approximated). Adafruit: IRLML6401 Rds(on) 0.050 ohm max here"
+  },
+  {
+   "a": "CH0_VP",
+   "b": "CH1_VP",
+   "r_ohm": 0.0002783,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH4_VP",
+   "b": "CH5_VP",
+   "r_ohm": 0.0002783,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH8_VP",
+   "b": "CH9_VP",
+   "r_ohm": 0.0002742,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH12_VP",
+   "b": "CH13_VP",
+   "r_ohm": 0.0002742,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH5_VP",
+   "b": "CH6_VP",
+   "r_ohm": 0.0002742,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH1_VP",
+   "b": "CH2_VP",
+   "r_ohm": 0.0002742,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH6_VP",
+   "b": "CH7_VP",
+   "r_ohm": 0.0002679,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH2_VP",
+   "b": "CH3_VP",
+   "r_ohm": 0.0002679,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH9_VP",
+   "b": "CH10_VP",
+   "r_ohm": 0.0002679,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH13_VP",
+   "b": "CH14_VP",
+   "r_ohm": 0.0002679,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH14_VP",
+   "b": "CH15_VP",
+   "r_ohm": 0.000261,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "CH10_VP",
+   "b": "CH11_VP",
+   "r_ohm": 0.000261,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm, pads 2.54 mm pitch (wider gap between header groups)"
+  },
+  {
+   "a": "C2P_TOP",
+   "b": "C2P_BOT",
+   "r_ohm": 0.0001,
+   "min_width_m": 0.0008128,
+   "note": "C2+ through hole (0.8128 mm drill) with capacitor lead+solder, R estimated"
+  },
+  {
+   "a": "VIA_VP",
+   "b": "C2P_BOT",
+   "r_ohm": 0.004747,
+   "min_width_m": 0.001778,
+   "note": "bottom 1.778 mm trace ~18 mm from C2+ down to 3 vias (0.5 mm drill) at x=-13.97 between CH3 and CH4, incl. barrels"
+  },
+  {
+   "a": "VIA_VP",
+   "b": "CH3_VP",
+   "r_ohm": 0.0003539,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm from via cluster to channel pad (star leg of delta-star transform)"
+  },
+  {
+   "a": "VIA_VP",
+   "b": "CH4_VP",
+   "r_ohm": 0.0003494,
+   "min_width_m": 0.001778,
+   "note": "top V+ rail 1.778 mm from via cluster to channel pad (star leg of delta-star transform)"
+  },
+  {
+   "a": "CH14_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.0005283,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH10_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.0005405,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH9_GND",
+   "r_ohm": 0.0005794,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH12_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.0005827,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH7_GND",
+   "r_ohm": 0.0005862,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH2_GND",
+   "b": "CH3_GND",
+   "r_ohm": 0.0005864,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH1_GND",
+   "b": "CH2_GND",
+   "r_ohm": 0.0005869,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH6_GND",
+   "r_ohm": 0.0005902,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH0_GND",
+   "b": "CH1_GND",
+   "r_ohm": 0.0005967,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH13_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.0006028,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "CH10_GND",
+   "r_ohm": 0.0006044,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH5_GND",
+   "r_ohm": 0.0006184,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "C2N",
+   "r_ohm": 0.000974,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH11_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.001159,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH3_GND",
+   "b": "CH4_GND",
+   "r_ohm": 0.00145,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH8_GND",
+   "r_ohm": 0.001591,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "TERM_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.003653,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "C2N",
+   "b": "TERM_GND",
+   "r_ohm": 0.005411,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH0_GND",
+   "b": "CH2_GND",
+   "r_ohm": 0.009271,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH13_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.01175,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH7_GND",
+   "r_ohm": 0.01206,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH12_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.01311,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH0_GND",
+   "b": "CH3_GND",
+   "r_ohm": 0.01332,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH1_GND",
+   "b": "CH3_GND",
+   "r_ohm": 0.01399,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH10_GND",
+   "r_ohm": 0.01476,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH12_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.01494,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.01557,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH11_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.01624,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH6_GND",
+   "r_ohm": 0.01624,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH8_GND",
+   "r_ohm": 0.01659,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "CH0_GND",
+   "r_ohm": 0.01709,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH11_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.01713,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH15_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.01717,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.01746,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH9_GND",
+   "r_ohm": 0.01826,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH7_GND",
+   "r_ohm": 0.0184,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH10_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.01976,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.02273,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.02298,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH8_GND",
+   "r_ohm": 0.02436,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH8_GND",
+   "r_ohm": 0.02491,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.02813,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH11_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.03311,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH10_GND",
+   "r_ohm": 0.03517,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "TERM_GND",
+   "r_ohm": 0.03678,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.04017,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.04818,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH2_GND",
+   "b": "CH4_GND",
+   "r_ohm": 0.05198,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH3_GND",
+   "b": "CH5_GND",
+   "r_ohm": 0.05424,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH0_GND",
+   "b": "C2N",
+   "r_ohm": 0.05538,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.05858,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH10_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.07297,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "CH1_GND",
+   "r_ohm": 0.07555,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.0843,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH12_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.09053,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.09794,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH14_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.0994,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "CH2_GND",
+   "r_ohm": 0.1023,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.1029,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "CH3_GND",
+   "r_ohm": 0.1057,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH11_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.1059,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH0_GND",
+   "b": "CH4_GND",
+   "r_ohm": 0.1061,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.1104,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH10_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.1113,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH9_GND",
+   "r_ohm": 0.1166,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.1194,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.1344,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.1357,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH9_GND",
+   "r_ohm": 0.1419,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH13_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.1421,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH3_GND",
+   "b": "CH7_GND",
+   "r_ohm": 0.1424,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.1446,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH11_GND",
+   "r_ohm": 0.1453,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH9_GND",
+   "r_ohm": 0.1501,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "C2N",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.1597,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH10_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.1619,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.164,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.1655,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH1_GND",
+   "b": "CH4_GND",
+   "r_ohm": 0.169,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH12_GND",
+   "r_ohm": 0.1756,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH3_GND",
+   "b": "CH8_GND",
+   "r_ohm": 0.1805,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH10_GND",
+   "r_ohm": 0.1921,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH3_GND",
+   "b": "CH6_GND",
+   "r_ohm": 0.2051,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH10_GND",
+   "r_ohm": 0.2223,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.2224,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH10_GND",
+   "r_ohm": 0.2371,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH1_GND",
+   "b": "C2N",
+   "r_ohm": 0.2447,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.3005,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH8_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.3086,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "C2N",
+   "b": "CH2_GND",
+   "r_ohm": 0.3315,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.3404,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "C2N",
+   "b": "CH3_GND",
+   "r_ohm": 0.3423,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH15_GND",
+   "r_ohm": 0.3647,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH7_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.3752,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH10_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.4701,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.5285,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.5989,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH9_GND",
+   "b": "SIDE_B_GND",
+   "r_ohm": 0.628,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH13_GND",
+   "r_ohm": 0.6415,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH6_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.6889,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "CH4_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.7808,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  },
+  {
+   "a": "SIDE_A_GND",
+   "b": "CH4_GND",
+   "r_ohm": 0.8143,
+   "min_width_m": 0.000508,
+   "note": "gnd pour, crosses board-edge sliver"
+  },
+  {
+   "a": "CH5_GND",
+   "b": "CH14_GND",
+   "r_ohm": 0.8361,
+   "min_width_m": 0.0005,
+   "note": "gnd pour"
+  }
+ ]
+}
